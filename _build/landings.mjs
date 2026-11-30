@@ -2,6 +2,11 @@
 // Cada página tiene contenido propio (nada de copiar y cambiar el nombre de la ciudad).
 import { NAME, PHONE, EMAIL } from './lib.mjs';
 
+// Escalera de precios de llaveros (hasta 4 colores): [unidades, total en €].
+export const LLAVEROS_TIERS = [[100, 100], [250, 225], [500, 400], [1000, 700]];
+export const eur = (n) => `${n.toLocaleString('es-ES', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })} €`;
+const tiersText = LLAVEROS_TIERS.map(([q, t]) => `${q} llaveros, ${eur(t)} (${eur(t / q)}/ud)`).join('; ');
+
 export const LANDINGS = [
     // ------------------------------------------------------------------
     // MERCHANDISING
@@ -65,6 +70,82 @@ export const LANDINGS = [
             ['Trofeos personalizados', '/producto-trofeos-personalizados.html'],
             ['Logos y letras corpóreas para negocios', '/blog/logos-y-letras-3d-para-negocios.html'],
             ['Cómo pedir trofeos para tu club o evento', '/blog/trofeos-personalizados-impresos-en-3d.html'],
+        ],
+        priority: '0.9',
+    },
+
+    // ------------------------------------------------------------------
+    // LLAVEROS AL POR MAYOR (pedidos de 100, 500, 1000+ unidades)
+    // ------------------------------------------------------------------
+    {
+        slug: 'llaveros-personalizados-al-por-mayor',
+        crumb: 'Llaveros al por mayor',
+        active: '/merchandising-personalizado-tarragona.html',
+        title: 'Fábrica de llaveros personalizados al por mayor · Tarragona',
+        description: 'Fábrica de llaveros personalizados en Tarragona: 100 llaveros con logo por 100 € y 1000 por 700 €. Para empresas, clubes, colegios y eventos. Envío a toda España.',
+        h1: 'Llaveros personalizados al por mayor: de 100 a miles de unidades',
+        lead: `Somos un taller de impresión 3D en Tarragona especializado en fabricar llaveros personalizados en serie. Hacemos pedidos de 100, 250, 500, 1000 o más llaveros con tu logo, escudo o nombre, con diseño a medida, muestra antes de producir y envío a toda España.`,
+        serviceType: 'Fabricación de llaveros personalizados al por mayor',
+        waText: 'Hola, quiero presupuesto de llaveros personalizados en cantidad. Unidades: ',
+        intro: {
+            heading: 'Una fábrica de llaveros sin moldes ni importaciones',
+            text: 'Los llaveros de catálogo (metal, PVC, metacrilato) suelen fabricarse fuera, con moldes, mínimos altos y semanas de espera. Nosotros los imprimimos en 3D en Tarragona: no hay molde, así que el llavero puede tener la forma exacta de tu logo, cambiar de diseño entre lotes y repetirse cuando lo necesites.',
+            points: [
+                'Pedidos de 100 a varios miles de llaveros iguales o con variantes (nombres, números, colores).',
+                'Diseño del modelo 3D a partir de tu logo incluido en el presupuesto.',
+                'Muestra física antes de fabricar toda la serie.',
+                'Precio por llavero más bajo cuanto mayor es la cantidad.',
+                'Fecha de entrega cerrada con el presupuesto, pensada para tu evento o feria.',
+                'Fabricación local: hablas directamente con quien diseña y produce.',
+            ],
+            image: ['llaveros-personalizados-3d', 'Lote de llaveros personalizados con logo fabricados al por mayor en Tarragona'],
+        },
+        pricing: {
+            heading: 'Precios de llaveros personalizados por cantidad',
+            lead: 'Llaveros con tu logo, escudo o texto en hasta 4 colores. Cuantos más pides, menos cuesta cada uno.',
+            tiers: LLAVEROS_TIERS,
+            note: 'Diseño del modelo a partir de tu logo incluido. <strong>También hacemos llaveros de más de 4 colores</strong>: ese presupuesto se pide aparte, igual que los tamaños grandes o los pedidos de más de 1000 unidades. Escríbenos y te damos precio cerrado.',
+        },
+        cardsHeading: 'Pedidos de llaveros que fabricamos',
+        cardsLead: 'Estos son los encargos en cantidad más habituales. Si el tuyo es distinto, cuéntanoslo.',
+        cards: [
+            ['building', 'Llaveros con logo para empresas', 'Regalo para clientes, ferias, congresos, inauguraciones, aniversarios y kits de bienvenida de empleados. De 100 a 1000+ unidades.', null],
+            ['shield', 'Llaveros con escudo de club', 'Para todos los jugadores y socios de un club, campus de verano, torneos, peñas y collas castelleras.', null],
+            ['sparkles', 'Detalles para bodas y comuniones', 'Llaveros con nombres y fecha para 80, 150 o 300 invitados, iguales o con el nombre de cada invitado.', null],
+            ['pen', 'Colegios, AMPA y graduaciones', 'Recuerdos de fin de curso, graduaciones, viajes de estudios y aniversarios de escuela, con el nombre de cada alumno si hace falta.', null],
+            ['pin', 'Souvenirs y turismo', 'Llaveros con siluetas y nombres de la Costa Daurada para tiendas de recuerdos, hoteles y apartamentos turísticos, con reposiciones cuando se agotan.', null],
+            ['zap', 'Fiestas, festivales y eventos', 'Fiestas mayores, carreras populares, festivales, despedidas y eventos solidarios: el recuerdo que se llevan los asistentes.', null],
+        ],
+        works: [
+            ['/producto-llaveros-personalizados.html', 'llaveros-personalizados-3d', 'Llaveros personalizados con logo impresos en 3D', 'Llaveros con logo'],
+            ['/producto-llaveros-spotify.html', 'llaveros-spotify-3d', 'Llaveros con código de Spotify impresos en 3D', 'Llaveros Spotify'],
+            ['/producto-trofeos-personalizados.html', 'trofeo-personalizado-3d-1', 'Trofeo personalizado con logo de academia impreso en 3D', 'Trofeos para el mismo evento'],
+            ['/merchandising-personalizado-tarragona.html', 'letras-personalizadas-3d', 'Letras corpóreas de un club impresas en 3D', 'Más merchandising'],
+        ],
+        audience: {
+            heading: 'Para quién fabricamos llaveros en cantidad',
+            items: [
+                ['Empresas y marcas', 'Departamentos de marketing, comerciales, franquicias, concesionarios, inmobiliarias, gimnasios y empresas del polígono que reparten merchandising con su logo.'],
+                ['Agencias y organizadores', 'Agencias de eventos, de marketing y de regalo promocional que necesitan un proveedor local de llaveros personalizados en serie.'],
+                ['Clubes, colegios y entidades', 'Clubes deportivos, escuelas, AMPA, universidades, asociaciones, ayuntamientos y comisiones de fiestas.'],
+                ['Tiendas y turismo', 'Tiendas de souvenirs, hoteles, campings, apartamentos turísticos y comercios que venden o regalan llaveros con su marca.'],
+            ],
+        },
+        faqs: [
+            ['¿Dónde puedo encargar 100 llaveros personalizados en Tarragona?', `En ${NAME}, un taller de impresión 3D en Tarragona que fabrica llaveros personalizados al por mayor. Envíanos tu logo, la cantidad y la fecha por WhatsApp (${PHONE}) o a ${EMAIL} y te damos diseño, precio cerrado y plazo sin compromiso.`],
+            ['¿Fabricáis pedidos de 500 o 1000 llaveros?', 'Sí. Fabricamos series de cientos y de miles de llaveros. Para pedidos grandes planificamos la producción por lotes y te damos una fecha de entrega concreta con el presupuesto.'],
+            ['¿Cuánto cuestan 100, 500 o 1000 llaveros personalizados?', `Con hasta 4 colores: ${tiersText}. El diseño a partir de tu logo está incluido. También hacemos llaveros de más de 4 colores; ese presupuesto se pide aparte, igual que los pedidos de más de 1000 unidades.`],
+            ['¿Puedo ver una muestra antes de fabricar todos los llaveros?', 'Sí. Primero te enseñamos el diseño en 3D y, antes de producir la serie, fabricamos una muestra física para que compruebes tamaño, colores y acabado.'],
+            ['¿Cuánto tardáis en fabricar un pedido grande de llaveros?', 'Te damos un plazo exacto con el presupuesto según la cantidad y el diseño. Para ferias, bodas o eventos con fecha fija, avísanos cuanto antes: con margen podemos asumir series de miles de unidades.'],
+            ['¿Podéis personalizar cada llavero con un nombre distinto?', 'Sí. En la misma serie podemos cambiar el nombre, el número o el color de cada llavero: por ejemplo, el nombre de cada invitado de una boda o de cada jugador de un club.'],
+            ['¿Por qué llaveros impresos en 3D y no de metal o PVC?', 'Porque no necesitan molde: el llavero tiene la forma exacta de tu logo, en relieve y con varios colores, se fabrica cerca y se puede repetir o modificar sin volver a pagar un molde. Son ligeros y resistentes (PLA o PETG).'],
+            ['¿Enviáis llaveros al por mayor fuera de Tarragona?', 'Sí. Entregamos en Tarragona, Reus, Salou, Cambrils y el resto de la provincia, y enviamos pedidos a Barcelona, Lleida, Girona, Castellón, Valencia y cualquier punto de España.'],
+        ],
+        related: [
+            ['Llaveros personalizados por unidades', '/producto-llaveros-personalizados.html'],
+            ['Merchandising personalizado', '/merchandising-personalizado-tarragona.html'],
+            ['Trofeos personalizados', '/producto-trofeos-personalizados.html'],
+            ['Precios de impresión 3D', '/blog/cuanto-cuesta-imprimir-en-3d.html'],
         ],
         priority: '0.9',
     },
