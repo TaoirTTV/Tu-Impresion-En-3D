@@ -1090,7 +1090,7 @@ ${contactSection({ heading: `Pide presupuesto${l.city ? ` desde ${l.city}` : ''}
                 provider: { '@id': BUSINESS_ID },
                 areaServed: l.city
                     ? { '@type': 'City', name: l.city }
-                    : [{ '@type': 'City', name: 'Tarragona' }, { '@type': 'AdministrativeArea', name: 'Provincia de Tarragona' }, { '@type': 'Country', name: 'España' }],
+                    : [...AREAS.map((n) => ({ '@type': 'City', name: n })), { '@type': 'AdministrativeArea', name: 'Provincia de Tarragona' }, { '@type': 'Country', name: 'España' }],
                 url: `${SITE}${url}`,
                 ...(l.pricing ? {
                     offers: l.pricing.tiers.map(([q, t]) => ({

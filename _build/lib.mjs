@@ -18,7 +18,7 @@ export const SOCIAL = {
     youtube: 'https://www.youtube.com/channel/UCesfxiDwZDbtwG2S4edzpUQ',
 };
 export const OG_DEFAULT = '/assets/img/og-impresion-3d-tarragona.jpg';
-export const TODAY = '2026-11-30';
+export const TODAY = '2026-12-02';
 
 // ---------- Iconos (SVG inline) ----------
 const s = (inner) =>
