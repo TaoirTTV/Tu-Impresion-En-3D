@@ -18,7 +18,7 @@ export const SOCIAL = {
     youtube: 'https://www.youtube.com/channel/UCesfxiDwZDbtwG2S4edzpUQ',
 };
 export const OG_DEFAULT = '/assets/img/og-impresion-3d-tarragona.jpg';
-export const TODAY = '2026-10-02';
+export const TODAY = '2026-12-02';
 
 // ---------- Iconos (SVG inline) ----------
 const s = (inner) =>
@@ -109,7 +109,7 @@ export const businessLd = {
     knowsAbout: [
         'Impresión 3D', 'Impresión 3D FDM', 'Modelado 3D', 'Diseño 3D', 'Prototipado rápido',
         'PLA', 'PETG', 'ABS', 'Piezas de repuesto impresas en 3D', 'Letras corpóreas impresas en 3D', 'Regalos personalizados',
-        'Merchandising personalizado', 'Llaveros personalizados', 'Trofeos personalizados', 'Regalos de empresa',
+        'Merchandising personalizado', 'Llaveros personalizados', 'Llaveros personalizados al por mayor', 'Trofeos personalizados', 'Regalos de empresa',
     ],
     contactPoint: {
         '@type': 'ContactPoint',
@@ -131,6 +131,7 @@ export const businessLd = {
             'Logos, letras y rótulos impresos en 3D',
             'Merchandising personalizado para empresas y eventos',
             'Llaveros personalizados con logo o nombre',
+            'Fabricación de llaveros personalizados al por mayor (100 a 1000+ unidades)',
             'Trofeos personalizados',
             'Regalos personalizados',
         ].map((n) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, areaServed: 'Tarragona' } })),
@@ -353,6 +354,7 @@ ${body}
                         <li><a href="/producto-trofeos-personalizados.html">Trofeos personalizados</a></li>
                         <li><a href="/merchandising-personalizado-tarragona.html">Merchandising personalizado</a></li>
                         <li><a href="/producto-llaveros-personalizados.html">Llaveros personalizados</a></li>
+                        <li><a href="/llaveros-personalizados-al-por-mayor.html">Llaveros al por mayor</a></li>
                     </ul>
                 </div>
                 <div>

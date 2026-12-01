@@ -6,7 +6,7 @@ import {
 } from './lib.mjs';
 import { PRODUCTS, bySlug, fmt, priceLabel } from './products.mjs';
 import { ARTICLES } from './articles.mjs';
-import { LANDINGS, CA } from './landings.mjs';
+import { LANDINGS, CA, LLAVEROS_TIERS, eur } from './landings.mjs';
 
 const pages = [];
 const add = (p, priority = '0.6', lastmod = TODAY) => pages.push({ ...p, priority, lastmod });
@@ -34,7 +34,9 @@ export const FAQ_HOME = [
     ['¿Trabajáis con empresas?',
         'Sí. Hacemos prototipos, piezas funcionales, utillaje, series cortas, logos corpóreos, trofeos y merchandising para empresas, clubes, academias y comercios.'],
     ['¿Hacéis llaveros y merchandising personalizado en Tarragona?',
-        'Sí. Fabricamos <a href="/producto-llaveros-personalizados.html">llaveros personalizados</a> con tu logo o nombre, trofeos, imanes, expositores y regalos de empresa, desde una unidad hasta series para ferias y eventos. Mira todas las opciones en <a href="/merchandising-personalizado-tarragona.html">merchandising personalizado</a>.'],
+        'Sí. Fabricamos <a href="/producto-llaveros-personalizados.html">llaveros personalizados en Tarragona</a> con tu logo o nombre, trofeos, imanes, expositores y regalos de empresa, desde una unidad hasta series para ferias y eventos. Mira todas las opciones en <a href="/merchandising-personalizado-tarragona.html">merchandising personalizado</a>.'],
+    ['¿Dónde encargar llaveros personalizados al por mayor (100, 500 o 1000 unidades)?',
+        'En nuestro taller de Tarragona fabricamos <a href="/llaveros-personalizados-al-por-mayor.html">llaveros personalizados al por mayor</a>: series de 100 a varios miles de llaveros con logo, escudo o nombre para empresas, clubes, colegios, bodas y eventos, con muestra antes de producir y envío a toda España. Con hasta 4 colores, 100 llaveros cuestan 100 € y 1000 llaveros, 700 € (0,70 € por llavero).'],
 ];
 
 // ======================================================================
@@ -129,7 +131,7 @@ export const FAQ_HOME = [
             <div class="container">
                 <div class="section-head">
                     <span class="kicker">Trabajos realizados</span>
-                    <h2>Algunas piezas que hemos impreso en 3D</h2>
+                    <h2>Impresión 3D personalizada: algunas piezas que hemos hecho</h2>
                     <p>Cada proyecto es diferente. Estos son algunos ejemplos reales salidos de nuestras impresoras en Tarragona.</p>
                 </div>
                 <div class="grid grid-4">
@@ -205,7 +207,7 @@ export const FAQ_HOME = [
             <div class="container split">
                 <div>
                     <span class="kicker" style="color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem">Zona de servicio</span>
-                    <h2>Impresión 3D en Tarragona, Reus y todo el Camp de Tarragona</h2>
+                    <h2>Impresión 3D en toda la provincia de Tarragona: Reus, Salou, Cambrils y más</h2>
                     <p class="text-muted">Estamos en Tarragona y trabajamos con clientes de toda la provincia. Si no eres de la zona, no pasa nada: enviamos tus piezas a cualquier punto de España.</p>
                     <ul class="chips mt-2">
                         ${AREAS.map((a) => {
@@ -283,7 +285,7 @@ ${contactSection()}`;
         <section class="section" id="impresion">
             <div class="container split">
                 <div>
-                    <h2>Impresión 3D bajo pedido</h2>
+                    <h2>Impresión 3D personalizada y bajo pedido</h2>
                     <p class="text-muted">Diseñamos y fabricamos objetos tridimensionales a medida con tecnología de impresión 3D FDM (modelado por deposición fundida). Envíanos tu modelo y lo imprimimos con el material, color, resistencia y acabado que necesites, desde una sola unidad.</p>
                     <ul class="check-list">
                         <li>Archivos STL, 3MF, OBJ y STEP.</li>
@@ -375,7 +377,7 @@ ${contactSection({ heading: 'Cuéntanos tu proyecto', subject: 'Consulta de serv
         url: '/info.html',
         active: '/info.html',
         title: 'Servicios de impresión 3D en Tarragona: diseño y prototipos',
-        description: 'Impresión 3D bajo pedido en Tarragona: imprimimos tus STL, diseñamos piezas a medida, prototipos y repuestos en PLA, PETG y ABS. Presupuesto gratis.',
+        description: 'Servicio de impresión 3D en Tarragona y provincia: piezas impresas en 3D a medida, tus STL, prototipos y repuestos en PLA, PETG y ABS. Presupuesto gratis.',
         jsonld: [
             {
                 '@context': 'https://schema.org',
@@ -510,7 +512,7 @@ for (const p of PRODUCTS) {
 ${gallery}
                     <div class="product-info">
                         <span class="tag">${p.category}</span>
-                        <h1 class="mt-0" style="margin-top:10px">${esc(p.name)}</h1>
+                        <h1 class="mt-0" style="margin-top:10px">${esc(p.h1 || p.name)}</h1>
                         ${priceHtml}
                         <p class="description">${esc(p.description)}</p>
 ${actions}
@@ -993,6 +995,21 @@ for (const l of LANDINGS) {
                 </div>
             </div>
         </section>
+${l.pricing ? `
+        <section class="section section-alt" id="precios">
+            <div class="container">
+                <div class="section-head"><h2>${l.pricing.heading}</h2><p>${l.pricing.lead}</p></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Unidades</th><th>Precio total</th><th>Precio por llavero</th></tr></thead>
+                        <tbody>
+                            ${l.pricing.tiers.map(([q, t]) => `<tr><td>${q} llaveros</td><td>${eur(t)}</td><td>${eur(t / q)}</td></tr>`).join('\n                            ')}
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-muted mt-2">${l.pricing.note}</p>
+            </div>
+        </section>` : ''}
 
         <section class="section section-alt">
             <div class="container">
@@ -1073,8 +1090,17 @@ ${contactSection({ heading: `Pide presupuesto${l.city ? ` desde ${l.city}` : ''}
                 provider: { '@id': BUSINESS_ID },
                 areaServed: l.city
                     ? { '@type': 'City', name: l.city }
-                    : [{ '@type': 'City', name: 'Tarragona' }, { '@type': 'AdministrativeArea', name: 'Provincia de Tarragona' }, { '@type': 'Country', name: 'España' }],
+                    : [...AREAS.map((n) => ({ '@type': 'City', name: n })), { '@type': 'AdministrativeArea', name: 'Provincia de Tarragona' }, { '@type': 'Country', name: 'España' }],
                 url: `${SITE}${url}`,
+                ...(l.pricing ? {
+                    offers: l.pricing.tiers.map(([q, t]) => ({
+                        '@type': 'Offer',
+                        name: `${q} llaveros personalizados (hasta 4 colores)`,
+                        price: t,
+                        priceCurrency: 'EUR',
+                        eligibleQuantity: { '@type': 'QuantitativeValue', value: q, unitText: 'llaveros' },
+                    })),
+                } : {}),
             },
             breadcrumbLd(crumbs),
             faqLd(l.faqs),
@@ -1251,6 +1277,29 @@ fs.writeFileSync(
 - [Trofeos personalizados](${SITE}/producto-trofeos-personalizados.html): para clubes, torneos, eventos y empresas.
 - [Merchandising personalizado](${SITE}/merchandising-personalizado-tarragona.html): llaveros con logo, trofeos, imanes, expositores y regalos de empresa, desde 1 unidad.
 - [Llaveros personalizados](${SITE}/producto-llaveros-personalizados.html): con logo, nombre o diseño, por unidades o en cantidad.
+- [Llaveros personalizados al por mayor](${SITE}/llaveros-personalizados-al-por-mayor.html): fábrica de llaveros en Tarragona para pedidos de 100, 500, 1000 o más unidades.
+
+## Llaveros personalizados al por mayor
+
+${NAME} fabrica llaveros personalizados en serie en su taller de Tarragona: pedidos de 100 a varios miles de unidades con logo, escudo o nombre, impresos en 3D en PLA o PETG, sin molde y con la forma exacta del diseño. Incluye diseño del modelo, muestra física antes de producir la serie, fecha de entrega cerrada con el presupuesto y envío a toda España. Cada llavero de la serie puede llevar un nombre, número o color distinto.
+
+Precios de llaveros personalizados (hasta 4 colores, diseño incluido):
+
+${LLAVEROS_TIERS.map(([q, t]) => `- ${q} llaveros: ${eur(t)} (${eur(t / q)} por llavero)`).join('\n')}
+- Llaveros de más de 4 colores: también se fabrican, con presupuesto aparte.
+- Más de 1000 unidades: presupuesto aparte.
+
+Clientes habituales de llaveros en cantidad:
+
+- Empresas y marcas: merchandising con logo para clientes, ferias, congresos, inauguraciones y kits de empleados.
+- Agencias de eventos, de marketing y de regalo promocional que buscan un proveedor local de llaveros.
+- Clubes deportivos, peñas y collas castelleras: llaveros con el escudo para jugadores, socios, campus y torneos.
+- Colegios, AMPA y universidades: graduaciones, fin de curso y viajes de estudios.
+- Bodas, comuniones y bautizos: detalles para invitados con nombres y fecha.
+- Tiendas de souvenirs, hoteles, campings y apartamentos turísticos de la Costa Daurada.
+- Ayuntamientos, comisiones de fiestas, carreras populares y festivales.
+
+Para pedir presupuesto de llaveros al por mayor: WhatsApp ${PHONE} o ${EMAIL} con el logo, la cantidad y la fecha.
 
 ## Zonas
 
