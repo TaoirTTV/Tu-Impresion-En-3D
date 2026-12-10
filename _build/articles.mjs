@@ -560,7 +560,9 @@ export const ARTICLES = [
             ['¿Cuánto cuesta imprimir en 3D?', '/blog/cuanto-cuesta-imprimir-en-3d.html'],
             ['Cómo calibrar una impresora 3D', '/blog/como-calibrar-impresora-3d.html'],
             ['Cómo encargar una pieza impresa en 3D', '/blog/como-encargar-impresion-3d.html'],
+            ['Servicio de impresión 3D en Tarragona', '/info.html'],
         ],
+        ctaWa: 'Hola, estoy dudando entre comprar una impresora 3D o encargar una pieza. Os cuento lo que necesito:',
     },
 
     // ------------------------------------------------------------------

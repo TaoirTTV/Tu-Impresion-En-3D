@@ -1,6 +1,6 @@
 # Generador de la web
 
-Las páginas HTML de la web se generan con estos scripts (Node 18+ e ImageMagick para `identify`).
+Las páginas HTML de la web se generan con estos scripts (Node 18+ e ImageMagick 7 para `magick identify`).
 La carpeta empieza por `_`, así que GitHub Pages no la publica.
 
 ```bash
