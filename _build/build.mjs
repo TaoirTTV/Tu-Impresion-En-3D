@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
     ROOT, SITE, NAME, PHONE, TEL, EMAIL, wa, icon, esc, img, layout, redirectPage, contactSection, ctaBand,
-    businessLd, websiteLd, breadcrumbLd, breadcrumbs, faqLd, faqHtml, AREAS, BUSINESS_ID, ADSENSE, TODAY, SOCIAL,
+    businessLd, websiteLd, breadcrumbLd, breadcrumbs, faqLd, faqHtml, AREAS, BUSINESS_ID, ADSENSE, TODAY, SOCIAL, WA_NUM,
 } from './lib.mjs';
 import { PRODUCTS, bySlug, fmt, priceLabel } from './products.mjs';
 import { ARTICLES } from './articles.mjs';
@@ -469,7 +469,7 @@ for (const p of PRODUCTS) {
                         ${multi ? `<div class="gallery-thumbs">${p.images.map(([n, alt], i) => `<button type="button" aria-label="Ver imagen ${i + 1}" aria-current="${i === 0}"><img src="/assets/img/${n}-sm.webp" alt="" width="76" height="76" loading="lazy"></button>`).join('')}</div>` : ''}
                     </div>`;
 
-    const waText = `Hola, quiero información sobre: ${p.name}`;
+    const waText = p.waText || `Hola, quiero información sobre: ${p.name}`;
     let actions;
     if (p.variants) {
         actions = `
@@ -498,7 +498,7 @@ for (const p of PRODUCTS) {
 
     const priceHtml = p.variants
         ? `<p class="product-price"><span data-variant-price>${fmt(p.variants[0].price)}</span></p>`
-        : `<p class="product-price">${p.price == null ? 'Precio a consultar' : fmt(p.price)}${p.priceNote ? ` <small>(${p.priceNote})</small>` : ''}</p>`;
+        : `<p class="product-price">${p.price == null ? (p.priceText || 'Precio a consultar') : fmt(p.price)}${p.priceNote ? ` <small>(${p.priceNote})</small>` : ''}</p>`;
 
     const perks = p.price != null
         ? [[icon.truck, 'Envío gratis a la España peninsular'], [icon.shield, 'Pago seguro con PayPal'], [icon.hand, 'Fabricado bajo pedido en Tarragona']]
@@ -1008,6 +1008,14 @@ ${l.pricing ? `
                     </table>
                 </div>
                 <p class="text-muted mt-2">${l.pricing.note}</p>
+                <div class="card price-calc mt-2" data-price-calc='${JSON.stringify(l.pricing.tiers)}' data-wa="${WA_NUM}">
+                    <h3 class="mt-0">Calcula tu precio</h3>
+                    <label class="product-option">¿Cuántos llaveros necesitas?
+                        <input type="number" inputmode="numeric" min="1" step="1" value="200" data-qty>
+                    </label>
+                    <div aria-live="polite"><p class="product-price" style="margin-bottom:4px" data-result></p><p class="text-muted mt-0" data-tip></p></div>
+                    <a class="btn btn-whatsapp" href="${wa(l.waText)}" target="_blank" rel="noopener" data-calc-wa>${icon.whatsapp} Pedir estos llaveros por WhatsApp</a>
+                </div>
             </div>
         </section>` : ''}
 

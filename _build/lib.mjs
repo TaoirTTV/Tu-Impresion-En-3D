@@ -55,7 +55,7 @@ export const esc = (str) =>
 const dimCache = {};
 function dims(file) {
     if (!dimCache[file]) {
-        const out = execSync(`identify -format "%w %h" "${path.join(ROOT, 'assets/img', file)}"`).toString().trim();
+        const out = execSync(`magick identify -format "%w %h" "${path.join(ROOT, 'assets/img', file)}"`).toString().trim();
         const [w, h] = out.split(' ').map(Number);
         dimCache[file] = { w, h };
     }

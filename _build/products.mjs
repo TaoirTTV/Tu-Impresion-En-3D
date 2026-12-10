@@ -120,12 +120,15 @@ export const PRODUCTS = [
         short: 'Llaveros con tu logo, nombre o diseño. Por unidades o en cantidad para empresas.',
         category: 'Merchandising',
         price: null,
+        priceText: 'Desde 0,70 €/ud · 100 llaveros con logo por 100 €',
+        waText: 'Hola, quiero llaveros personalizados. Diseño (logo, nombre o idea): … Unidades: … Para qué fecha: …',
         images: [['llaveros-personalizados-3d', 'Caja de madera con llaveros personalizados con logo impresos en 3D en Tarragona']],
         description:
             'Llaveros únicos con el diseño que elijas: nombre, logo, forma o mensaje especial. Perfectos como merchandising para tu empresa o club, detalles para bodas y eventos o regalos.',
         details: [
             'Cualquier forma, texto y combinación de colores.',
-            'Precio según cantidad y tamaño: cuantas más unidades, más económico.',
+            'Con hasta 4 colores y diseño incluido: 100 uds, 100 €; 250 uds, 225 €; 500 uds, 400 €; 1000 uds, 700 €.',
+            'Te enseñamos el diseño antes de fabricar, sin compromiso.',
             'Ideal para merchandising, bodas, comuniones y eventos.',
             'Fabricados en Tarragona, con recogida en mano o envío.',
         ],
@@ -181,8 +184,8 @@ export const PRODUCTS = [
             'Fabricados en Tarragona.',
         ],
         related: ['producto-llaveros-personalizados', 'producto-fotos-impresas', 'producto-escudos-personalizados'],
-        seoTitle: 'Llaveros Spotify personalizados (pack de 3) | 9,94 €',
-        seoDescription: 'Tu canción favorita en un llavero con código de Spotify escaneable, impreso en 3D. Pack de 3 por 9,94 € con envío gratis a la España peninsular.',
+        seoTitle: 'Llavero Spotify con código QR de tu canción (pack de 3) | 9,94 €',
+        seoDescription: 'Llaveros musicales con el código de Spotify de tu canción: se escanea como un QR desde la app. Impresos en 3D, pack de 3 por 9,94 € con envío gratis a la España peninsular.',
     },
     {
         slug: 'producto-nike-jordan',
@@ -260,4 +263,4 @@ export const bySlug = Object.fromEntries(PRODUCTS.map((p) => [p.slug, p]));
 
 export const fmt = (n) => n.toFixed(2).replace('.', ',') + ' €';
 export const priceLabel = (p) =>
-    p.price == null ? 'Consultar precio' : `${p.priceFrom ? 'Desde ' : ''}${fmt(p.price)}${p.priceNote ? ` (${p.priceNote})` : ''}`;
+    p.price == null ? (p.priceText || 'Consultar precio') : `${p.priceFrom ? 'Desde ' : ''}${fmt(p.price)}${p.priceNote ? ` (${p.priceNote})` : ''}`;
